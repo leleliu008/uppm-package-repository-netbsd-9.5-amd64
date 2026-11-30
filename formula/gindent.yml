@@ -1,5 +1,5 @@
 summary: C code prettifier
 webpage: https://www.gnu.org/software/indent
 version: 2.2.13
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.11.23/gindent-2.2.13-netbsd-9.5-amd64.release.tar.xz
-bin-sha: f8e294545d293d1476e7a7f74ed68ec08db3e00cab6e20a1360b12386c67c58b
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.11.30/gindent-2.2.13-netbsd-9.5-amd64.release.tar.xz
+bin-sha: c8807b32dc50deb9f0da681e50754d7d273f17abb13766871ed3d63a2db783f7

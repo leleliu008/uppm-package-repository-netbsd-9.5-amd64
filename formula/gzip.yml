@@ -1,5 +1,5 @@
 summary: A popular data compression program developed by GNU
 webpage: https://www.gnu.org/software/gzip
 version: 1.15
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.11.23/gzip-1.15-netbsd-9.5-amd64.release.tar.xz
-bin-sha: 9272483914d956e7e85c52a7caa7ef9ffb89fd22f3246a579c5f9301c55d758c
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.11.30/gzip-1.15-netbsd-9.5-amd64.release.tar.xz
+bin-sha: 1f3f46ee2986fa03af5b15011f3dffaeda525125dad4cbc030ada77b0e57c97d

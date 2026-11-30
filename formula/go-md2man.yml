@@ -1,5 +1,5 @@
 summary: A command-line tool to convert markdown into roff (man pages)
 webpage: https://github.com/cpuguy83/go-md2man
 version: 2.0.7
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.11.23/go-md2man-2.0.7-netbsd-9.5-amd64.release.tar.xz
-bin-sha: 15b9a0fdf906766ae85a7eb6d79801b0f49d55a9b673e90469714d09c17d0146
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.11.30/go-md2man-2.0.7-netbsd-9.5-amd64.release.tar.xz
+bin-sha: d82ce44f3a4f37b806f5f2f5dac9afb90f8200a1315b1addf89cbe617535f7c4

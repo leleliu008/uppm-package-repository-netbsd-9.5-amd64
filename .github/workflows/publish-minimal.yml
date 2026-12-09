@@ -7,16 +7,61 @@ on:
   workflow_dispatch:
 
   schedule:
-    # every monday UTC 00:00
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * 6'
 
 jobs:
 
-  build:
+  build0:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [bash, base16, base64, bsdtar, bc, bison, bmake, bzip2, cmake, coreutils, curl, d2, darkhttpd, diffutils, dos2unix, doxygen, ed, file, figlet, flex, flock, findutils, fzf, gawk, getopt, gettext-tools, gh, gindent, git, glow, gm4, gmake, go-md2man, golang, gperf, grep, gsed, gtar, gzip, jq, lolcat, lzip, lz4, nasm, ninja, openssl, orcc, patchelf, patch, pkg-config, pkgconf, potrace, re2c, rsync, sassc, scdoc, swig, sqlite3, sysinfo, t1utils, tic, tree, trietool, uctags, unzip, uppm, xmlutils, xsltproc, xxd, xz, yasm, yq, zip, zstd]
+        pkg: [bat, b3sum, zoxide]
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+      - run: chmod a+x ppkg
+
+      - run: ./ppkg setup
+      - run: ./ppkg update
+      - run: ./ppkg install netbsd-9.5-amd64/${{ matrix.pkg }} --static
+      - run: ./ppkg bundle  netbsd-9.5-amd64/${{ matrix.pkg }} .tar.xz
+
+      - run: |
+            PACKAGE_SUMMARY="$(./ppkg show netbsd-9.5-amd64/${{ matrix.pkg }} summary)"
+            PACKAGE_VERSION="$(./ppkg show netbsd-9.5-amd64/${{ matrix.pkg }} version)"
+            PACKAGE_WEB_URL="$(./ppkg show netbsd-9.5-amd64/${{ matrix.pkg }} web-url)"
+
+            PACKAGE_BIN_FILENAME="$(ls *.tar.xz)"
+
+            SHA256SUM="$(sha256sum "$PACKAGE_BIN_FILENAME")"
+
+            PACKAGE_BIN_SHA="${SHA256SUM%%' '*}"
+
+            PACKAGE_BIN_URL="https://github.com/${{ github.repository }}/releases/download/@TAGNAME@/$PACKAGE_BIN_FILENAME"
+
+            cat > ${{ matrix.pkg }}.yml <<EOF
+            summary: $PACKAGE_SUMMARY
+            webpage: $PACKAGE_WEB_URL
+            version: $PACKAGE_VERSION
+            bin-url: $PACKAGE_BIN_URL
+            bin-sha: $PACKAGE_BIN_SHA
+            EOF
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.pkg }}
+          path: |
+            *.tar.xz
+            *.yml
+
+
+  build1:
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: [bash, base16, base64, bsdtar, bc, bison, bmake, bzip2, cmake, coreutils, curl, d2, darkhttpd, diffutils, dos2unix, doxygen, ed, elftool, file, figlet, flex, flock, findutils, fzf, gawk, getopt, gettext-tools, gh, gindent, git, glow, gm4, gmake, go-md2man, golang, gperf, grep, gsed, gtar, gzip, jq, lolcat, lzip, lz4, nasm, ninja, openssl, orcc, patchelf, patch, pkg-config, pkgconf, potrace, re2c, rsync, sassc, scdoc, swig, sqlite3, sysinfo, t1utils, tic, tree, trietool, uctags, unzip, uppm, xmlutils, xsltproc, xxd, xz, yasm, yq, zip, zstd]
 
     runs-on: ubuntu-latest
 
@@ -33,8 +78,8 @@ jobs:
           shell: bash
           run: |
             run() {
-              printf "\033[0;35m==>\033[0m \033[0;32m%b\n\033[0m" "$*"
-              eval "$@"
+                printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m" >&2
+                "$@"
             }
 
             run export SSL_CERT_FILE="$PWD/cacert.pem"
@@ -72,54 +117,8 @@ jobs:
             *.yml
 
 
-  cross:
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg: [bat, b3sum, zoxide]
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
-      - run: chmod a+x ppkg
-
-      - run: ./ppkg setup
-      - run: ./ppkg update
-      - run: ./ppkg install netbsd-9.5-amd64/${{ matrix.pkg }} --static
-      - run: ./ppkg bundle  netbsd-9.5-amd64/${{ matrix.pkg }} .tar.xz
-
-      - run: |
-          PACKAGE_SUMMARY="$(./ppkg show netbsd-9.5-amd64/${{ matrix.pkg }} summary)"
-          PACKAGE_VERSION="$(./ppkg show netbsd-9.5-amd64/${{ matrix.pkg }} version)"
-          PACKAGE_WEB_URL="$(./ppkg show netbsd-9.5-amd64/${{ matrix.pkg }} web-url)"
-
-          PACKAGE_BIN_FILENAME="$(ls *.tar.xz)"
-
-          SHA256SUM="$(/usr/bin/sha256sum "$PACKAGE_BIN_FILENAME")"
-
-          PACKAGE_BIN_SHA="${SHA256SUM%%' '*}"
-
-          PACKAGE_BIN_URL="https://github.com/${{ github.repository }}/releases/download/@TAGNAME@/$PACKAGE_BIN_FILENAME"
-
-          cat > ${{ matrix.pkg }}.yml <<EOF
-          summary: $PACKAGE_SUMMARY
-          webpage: $PACKAGE_WEB_URL
-          version: $PACKAGE_VERSION
-          bin-url: $PACKAGE_BIN_URL
-          bin-sha: $PACKAGE_BIN_SHA
-          EOF
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.pkg }}
-          path: |
-            *.tar.xz
-            *.yml
-
-
   publish:
-    needs: [build, cross]
+    needs: [build0, build1]
 
     runs-on: ubuntu-latest
 

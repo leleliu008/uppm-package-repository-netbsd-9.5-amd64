@@ -1,5 +1,5 @@
 summary: Classic UNIX line editor
 webpage: https://www.gnu.org/software/ed
 version: 1.22.6
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.20/ed-1.22.6-netbsd-9.5-amd64.release.tar.xz
-bin-sha: 7dc332330cb7a92c3c3370a2ef47eebf282013e0d78e6225a1f153155e66937b
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.26/ed-1.22.6-netbsd-9.5-amd64.release.tar.xz
+bin-sha: 77d562488806bdc26ea879a38ce472ad2a129dcf214f42547f26e458197a6f64

@@ -1,5 +1,5 @@
 summary: A small build system with a focus on speed
 webpage: https://ninja-build.org/
 version: 1.13.2
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.20/ninja-1.13.2-netbsd-9.5-amd64.release.tar.xz
-bin-sha: ce7c902a45cca527b26a87794889451054e9c8c6fe896095e134c64e68993c06
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.26/ninja-1.13.2-netbsd-9.5-amd64.release.tar.xz
+bin-sha: 138fddf43131558e6b9be4e9aa3d132d769a07def5d6cfe41b2d84852c4398b6

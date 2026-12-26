@@ -1,5 +1,5 @@
 summary: Netwide Assembler (NASM) is an 80x86 assembler
 webpage: https://www.nasm.us
 version: 3.01
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.20/nasm-3.01-netbsd-9.5-amd64.release.tar.xz
-bin-sha: a33c404d609881f31fd2f40ed730a2fea5c08440253410e7c328b2aa079ccba7
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.26/nasm-3.01-netbsd-9.5-amd64.release.tar.xz
+bin-sha: 0995b2947d7f5bb5fd86c1e49e77635e317f90a1c7590af2feae6b345a96e56f

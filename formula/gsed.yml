@@ -1,5 +1,5 @@
 summary: GNU implementation of the famous stream editor
 webpage: https://www.gnu.org/software/sed
 version: 4.10
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.20/gsed-4.10-netbsd-9.5-amd64.release.tar.xz
-bin-sha: f0604f2335af4ede24b70aa6bc91b8ab3ad303a11941dc099b9eefd3d09513a2
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.26/gsed-4.10-netbsd-9.5-amd64.release.tar.xz
+bin-sha: e1bd4defa5527d73af19dc02c2e0801817d9b1fc7af285618807b58dec317bd1

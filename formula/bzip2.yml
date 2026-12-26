@@ -1,5 +1,5 @@
 summary: Burrows–Wheeler-based data compression utilities with high compression ratio
 webpage: https://sourceware.org/bzip2
 version: 1.0.8
-bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.20/bzip2-1.0.8-netbsd-9.5-amd64.release.tar.xz
-bin-sha: 906778ef379b25a48e6942a5aa7dd96ce0ce7fe108368a8811fe568da866f54a
+bin-url: https://github.com/leleliu008/uppm-package-repository-netbsd-9.5-amd64/releases/download/2026.12.26/bzip2-1.0.8-netbsd-9.5-amd64.release.tar.xz
+bin-sha: 918029f4cfdf8b80fa7e14155dcea64dfa19f99a058e897c047aa32840289062
